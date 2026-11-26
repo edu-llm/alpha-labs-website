@@ -421,7 +421,8 @@ section + section { border-top: 1px solid var(--line); }
 }
 .card h3 { font-size: 1.2rem; }
 .card p { color: var(--ink-2); font-size: 0.98rem; }
-.card .card-foot { margin-top: auto; padding-top: 12px; font-size: 0.95rem; }
+.card .card-foot { margin-top: auto; padding-top: 12px; font-size: 0.95rem; overflow-wrap: anywhere; }
+.footer-base a { color: #dfe1ee; overflow-wrap: anywhere; }
 
 /* ---------- Questions list (research) ---------- */
 
