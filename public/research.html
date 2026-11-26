@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research · Alpha Labs</title>
+  <meta name="description" content="Our research agenda: small language models for tutoring, personalized learning paths, and culturally grounded AI for education.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">α</span>Alpha Labs</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="/research" aria-current="page">Research</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a class="btn btn-primary" href="/contact#partners">Partner with us</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <div class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Research</p>
+      <h1>Our research agenda</h1>
+      <p class="lede">We're early. This page lays out the questions we're working on and how we plan to answer them. We'll post papers, models, and evaluation sets here as they're ready.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Areas</p>
+        <h2>Open questions</h2>
+        <p class="muted">Each area has a few questions we want to answer with data rather than opinion.</p>
+      </div>
+
+      <div>
+        <div class="area" id="small-models">
+          <h3>1. Small models for tutoring</h3>
+          <p class="muted">How far can fine-tuning and distillation push a small open model on real teaching tasks?</p>
+          <ol class="questions">
+            <li>How does a fine-tuned small model compare with a frontier model on explaining concepts, checking work, and asking good follow-up questions?</li>
+            <li>What's the smallest model that a student and teacher can't tell apart from a much larger one in a typical lesson?</li>
+            <li>What hardware does a school actually need to serve a full class at once, and what does it cost per student?</li>
+          </ol>
+        </div>
+
+        <div class="area" id="personalization">
+          <h3>2. Personalized learning paths</h3>
+          <p class="muted">How should a model decide what a particular student needs next?</p>
+          <ol class="questions">
+            <li>Which signals predict that a student is ready to move on, or needs to revisit an earlier skill?</li>
+            <li>Does matching the style of an explanation to the student improve learning, or just engagement?</li>
+            <li>How do we measure learning gains fairly when every student follows a different path?</li>
+          </ol>
+        </div>
+
+        <div class="area" id="culture">
+          <h3>3. Cultural alignment</h3>
+          <p class="muted">How do we build a model that reflects the values of the place it's used, and check that it does?</p>
+          <ol class="questions">
+            <li>Where do current models miss local norms when tutoring: the examples they choose, how they present history, their tone, and expectations around respect and authority?</li>
+            <li>Can local educators define a country's standards with a small, practical evaluation set?</li>
+            <li>How much country-specific data does it take to shift a small model's behavior, and does it hurt accuracy in other subjects?</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-soft">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Approach</p>
+        <h2>How we test</h2>
+      </div>
+      <div class="prose">
+        <p><strong>Offline first.</strong> New models are compared against strong baselines on fixed tutoring tasks and country-specific evaluation sets before any student sees them.</p>
+        <p><strong>Then in classrooms.</strong> Models that pass are piloted with partner schools, with teachers watching and giving feedback. We look at learning outcomes, not only how students rate the experience.</p>
+        <p><strong>Then in new countries.</strong> Each time we expand to a new country, we design the evaluations with teachers there before students use the model.</p>
+        <p class="muted">Every study involving students follows <span class="ph">[name your review process, e.g. parental consent and an ethics review]</span>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Output</p>
+        <h2>Publications and releases</h2>
+      </div>
+      <div>
+        <div class="empty">
+          <p style="margin:0 0 6px;color:var(--ink)"><strong>Nothing published yet.</strong></p>
+          <p style="margin:0">Our first results are planned for <span class="ph">[expected date or quarter]</span>. Get in touch if you'd like to hear when they're out.</p>
+        </div>
+        <p style="margin-top:20px"><a href="/contact">Contact us →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>Want to collaborate on research?</h2>
+      <p>We work with university groups and independent researchers on evaluation, multilingual models, and learning science.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/contact#research">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">α</span>Alpha Labs</a>
+        <p style="margin-top:14px;max-width:28rem">Small language models for education, built to run locally and respect local culture.</p>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="/research">Research</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 Alpha Labs</span>
+      <span><span class="ph">[contact email]</span></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/main.js"></script>
+</body>
+</html>
