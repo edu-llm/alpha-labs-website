@@ -12,8 +12,10 @@
     if (hs) {
       if (mq.matches) {
         var r = hs.getBoundingClientRect();
-        var span = hs.offsetHeight - window.innerHeight + 64;
-        var p = Math.max(0, Math.min(1, -r.top / span));
+        var pin = hs.querySelector('.hs-pin');
+        var hh = pin ? (parseFloat(getComputedStyle(pin).top) || 0) : 0;
+        var span = hs.offsetHeight - window.innerHeight + hh;
+        var p = Math.max(0, Math.min(1, (hh - r.top) / span));
         hs.style.setProperty('--p', p.toFixed(4));
         var n = hs.querySelector('.hs-n');
         if (n) n.textContent = ['A', 'B', 'C'][Math.min(2, Math.round(p * 2))] + ' / C';

@@ -48,31 +48,6 @@
     c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
   }, { passive: true });
 
-  /* pinned how-it-works */
-  var pin = document.querySelector('[data-pin]');
-  var steps = [].slice.call(document.querySelectorAll('.step')), rail = [].slice.call(document.querySelectorAll('.rail li'));
-  var mq = window.matchMedia('(min-width:900px) and (prefers-reduced-motion: no-preference)');
-  var cur = 0, tick = false;
-  function setStep(i) {
-    if (i === cur) return; cur = i;
-    steps.forEach(function (s, k) { s.classList.toggle('on', k === i); });
-    rail.forEach(function (s, k) { s.classList.toggle('on', k === i); });
-  }
-  function onScroll() {
-    tick = false;
-    if (!pin) return;
-    if (!mq.matches) { steps.forEach(function (s) { s.classList.add('on'); }); cur = -1; return; }
-    if (cur === -1) { cur = 0; steps.forEach(function (s, k) { s.classList.toggle('on', k === 0); }); }
-    var r = pin.getBoundingClientRect(), span = pin.offsetHeight - window.innerHeight;
-    var p = Math.max(0, Math.min(0.9999, -r.top / span));
-    setStep(Math.floor(p * steps.length));
-  }
-  function req() { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }
-  window.addEventListener('scroll', req, { passive: true });
-  window.addEventListener('resize', req);
-  if (mq.addEventListener) mq.addEventListener('change', req);
-  onScroll();
-
   /* reveal on scroll */
   if (!reduce.matches && 'IntersectionObserver' in window) {
     var els = [].slice.call(document.querySelectorAll('.why .card, .problem .card, .build .card, .measure table, .everywhere .two'));

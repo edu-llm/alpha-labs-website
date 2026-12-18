@@ -191,3 +191,19 @@ tbody th{font-family:var(--serif);font-size:1.3rem;font-weight:500;width:36%}
   .why,.problem,.build,.sea,.measure,.everywhere{padding:64px 0}
   .cta{padding:72px 0}
 }
+
+/* sticky header */
+:root{--hh:69px}
+html{scroll-padding-top:calc(var(--hh) + 12px)}
+.top{position:sticky;top:0;z-index:50;background:var(--paper)}
+.top nav{margin-left:auto}
+.top .btn.pbtn{padding:8px 20px;min-height:44px;display:inline-flex;align-items:center}
+.map-stick{top:calc(var(--hh) + 16px)}
+@media (max-width:900px){
+  :root{--hh:104px}
+  .top .wrap{min-height:0;gap:0 12px;padding-top:6px;padding-bottom:4px}
+  .top .brand{order:1}
+  .top .btn.pbtn{order:2;margin-left:auto}
+  .top nav{order:3;flex-basis:100%;margin-left:-14px}
+  .map-stick{top:var(--hh)}
+}

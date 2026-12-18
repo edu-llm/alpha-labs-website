@@ -170,3 +170,19 @@ h3{font-family:var(--body);font-weight:700;font-size:1.3rem;line-height:1.25;mar
   .anim .in .doodle{scale:1;opacity:1}
   .anim .stat dd{opacity:0;transition:opacity .6s .5s}.anim .stat.in dd{opacity:1}
 }
+
+/* sticky header */
+:root{--hh:4.9rem}
+html{scroll-padding-top:calc(var(--hh) + .75rem)}
+.site-header{position:sticky;top:0;z-index:30}
+.site-header nav{margin-left:auto}
+.site-header .pbtn{background:var(--hl);color:var(--ink);width:auto;transform:rotate(-1.5deg)}
+.site-header .pbtn:hover{transform:rotate(-1.5deg) translate(-1px,-1px)}
+@media (max-width:640px){
+  :root{--hh:7.2rem}
+  .bar{min-height:0;gap:0 1rem}
+  .brand{font-size:1.7rem}
+  .site-header .brand{order:1}
+  .site-header .pbtn{order:2;margin-left:auto}
+  .site-header nav{order:3;flex-basis:100%;margin-left:0;gap:.1rem 1.4rem}
+}

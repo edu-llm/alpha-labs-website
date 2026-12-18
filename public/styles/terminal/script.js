@@ -52,6 +52,7 @@
 
   /* ---- typed commands ---- */
   function typeInto(el, done) {
+    el.classList.add('go');
     var full = el.textContent;
     var ps = el.querySelector('.ps');
     var html = el.innerHTML;
@@ -74,16 +75,15 @@
   var cmds = [].slice.call(document.querySelectorAll('.cmd[data-type]'));
   if (!mqReduce.matches) {
     var hero = document.querySelector('.hero .out');
-    if (hero) hero.classList.add('hold');
     var first = cmds[0];
-    var failsafe = setTimeout(function () { if (hero) hero.classList.remove('hold'); }, 4000);
-    if (first) setTimeout(function () { typeInto(first, function () { clearTimeout(failsafe); if (hero) hero.classList.remove('hold'); }); }, 350);
+    var failsafe = setTimeout(function () { if (hero) hero.classList.add('shown'); }, 4000);
+    if (first) setTimeout(function () { typeInto(first, function () { clearTimeout(failsafe); if (hero) hero.classList.add('shown'); }); }, 350);
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); typeInto(e.target); } });
       }, { rootMargin: '0px 0px -25% 0px' });
       cmds.slice(1).forEach(function (c) { io.observe(c); });
-    }
+    } else cmds.forEach(function (c) { c.classList.add('go'); });
   }
 
   /* ---- tabs ---- */

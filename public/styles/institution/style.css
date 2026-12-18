@@ -145,11 +145,27 @@ h1{font-size:clamp(2.4rem,5.2vw,4rem);letter-spacing:-.015em;text-wrap:balance}
   .metrics tr,.metrics th,.metrics td{display:block}
   .metrics tbody th{width:auto;padding-bottom:.2rem;border-bottom:0}
   .metrics td{padding-top:0}
-  .site-header{position:static}
 }
 @media (prefers-reduced-motion:no-preference){
   .anim .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
   .anim .reveal.in{opacity:1;transform:none}
   .anim .stat:nth-child(2){transition-delay:.1s}.anim .stat:nth-child(3){transition-delay:.2s}
   .timeline::after{transition:transform .15s linear}
+}
+
+/* sticky header */
+:root{--hh:4.9rem}
+html{scroll-padding-top:calc(var(--hh) + .75rem)}
+.site-header{position:sticky!important;top:0}
+.site-header nav{margin-left:auto}
+.site-header .pbtn{background:var(--amber);border-color:var(--amber);color:#1b1200}
+.site-header .pbtn:hover{background:#ffc078;border-color:#ffc078}
+.how-grid .sec-head{top:calc(var(--hh) + 1.5rem)}
+@media (max-width:640px){
+  :root{--hh:6.8rem}
+  .bar{min-height:0;gap:.2rem 1rem}
+  .site-header .brand{order:1}
+  .site-header .pbtn{order:2;margin-left:auto}
+  .site-header nav{order:3;flex-basis:100%;margin-left:0;gap:.1rem 1.4rem}
+  .brand small{display:none}
 }

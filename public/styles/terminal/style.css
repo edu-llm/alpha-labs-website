@@ -48,7 +48,8 @@ h3{font-size:1.05rem;font-weight:700;color:#fff;margin:0 0 8px}
 .btn.ghost{background:transparent;color:var(--green)}
 .btn.ghost:hover{background:var(--amber);color:#1a1000}
 .out{transition:opacity .5s,transform .5s}
-.out.hold{opacity:0;transform:translateY(8px)}
+.anim .hero .out:not(.shown){opacity:0;transform:translateY(8px)}
+.anim .cmd[data-type]:not(.go){visibility:hidden}
 
 /* tabs */
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
@@ -131,3 +132,17 @@ tbody th{color:var(--amber);font-weight:700;width:30%}
   .top .bar{padding:6px 0}
   .cta{padding:0 12px}
 }
+
+/* sticky header */
+:root{--hh:57px}
+html{scroll-padding-top:calc(var(--hh) + 12px)}
+.top nav{margin-left:auto}
+.top .btn.pbtn{min-height:38px;padding:7px 16px;margin-left:8px;display:inline-flex;align-items:center}
+@media (max-width:640px){
+  :root{--hh:98px}
+  .top .bar{gap:0 10px;min-height:0}
+  .top .brand{order:1}
+  .top .btn.pbtn{order:2;margin-left:auto}
+  .top nav{order:3;flex-basis:100%;margin-left:-10px}
+}
+@media (max-width:900px){.top .bar{padding:6px 12px}}

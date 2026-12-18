@@ -105,29 +105,17 @@ section{position:relative}
 .card li:last-child{border-bottom:0;padding-bottom:0}
 .card li::before{content:"";position:absolute;left:2px;top:1.15em;width:8px;height:1px;background:var(--acc)}
 
-/* pinned how */
+/* how it works */
 .how{padding:120px 0 0}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:16px}
-.step{border:1px solid var(--line);border-radius:20px;padding:28px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01))}
-.step svg{width:100%;max-width:340px;height:auto;color:#9ba8cf;display:block;margin-bottom:22px}
-.step .n{font-size:.84rem;font-weight:500;color:var(--acc);margin:0 0 10px}
+.how-l{margin-bottom:40px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{border:1px solid var(--line);border-radius:20px;padding:24px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01))}
+.step svg{width:100%;max-width:340px;height:auto;color:#9ba8cf;display:block;margin-bottom:20px}
+.step .n{font-size:.84rem;font-weight:500;color:var(--acc);margin:0 0 8px}
+.step h3{font-size:1.3rem;margin:0 0 10px}
 .step p:last-child{margin:0;color:#c3cce2}
-.rail{display:none}
-.how-l{margin-bottom:32px}
-@media (min-width:900px) and (prefers-reduced-motion:no-preference){
-  .js .how{height:420vh;padding:0}
-  .js .stage{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
-  .js .how-grid{display:grid;grid-template-columns:5fr 6fr;gap:64px;align-items:center;width:100%}
-  .js .how-l{margin:0}
-  .js .rail{display:flex;gap:10px;list-style:none;margin:36px 0 0;padding:0}
-  .js .rail li{font-size:.85rem;font-weight:500;color:var(--muted);padding:8px 14px;border:1px solid var(--line);border-radius:999px;transition:all .4s}
-  .js .rail li.on{background:#fff;color:#05070d;border-color:#fff}
-  .js .steps{position:relative;display:block;height:min(70vh,560px)}
-  .js .step{position:absolute;inset:0;opacity:0;transform:translateY(24px) scale(.985);transition:opacity .6s,transform .6s;pointer-events:none;display:flex;flex-direction:column;justify-content:center;padding:40px;visibility:hidden}
-  .js .step.on{opacity:1;transform:none;pointer-events:auto;visibility:visible}
-  .js .step svg{max-width:400px;margin-bottom:32px}
-  .js .step h3{font-size:2rem}
-}
+@media (max-width:1099px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:599px){.steps{grid-template-columns:1fr}}
 
 .measure{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:start}
 .measure h2{margin-bottom:20px}
@@ -140,7 +128,7 @@ td{color:#c3cce2}
 .cta{margin-top:140px;padding:140px 0 150px;text-align:center;overflow:hidden;isolation:isolate;border-top:1px solid var(--line)}
 .cta h2{margin:0 auto 24px;max-width:16ch;font-size:clamp(2.4rem,6.4vw,5.4rem);letter-spacing:-.05em}
 .cta p{color:var(--muted);max-width:34em;margin:0 auto 38px;font-size:1.2rem}
-.cta .actions{justify-content:center;margin:0}
+.cta .actions{display:flex;justify-content:center;margin:0 auto;max-width:none;width:100%}
 .cta .orb{top:0;bottom:0}
 .foot{border-top:1px solid var(--line);padding:56px 0 20px;background:var(--bg)}
 .fg{display:grid;grid-template-columns:2fr 1fr 1.5fr;gap:32px}
@@ -189,4 +177,17 @@ td{color:#c3cce2}
   tbody th{width:38%;font-size:1.1rem}
   .orb .o1{width:800px;height:800px;margin-left:-400px;top:-420px}
   .orb .ring{width:1400px;height:1400px;margin-left:-700px;top:520px}
+}
+
+/* sticky header: button stays visible on phones */
+@media (max-width:900px){
+  .pbtn{display:inline-block}
+}
+@media (max-width:640px){
+  html{scroll-padding-top:130px}
+  .pill{flex-wrap:wrap;width:100%;border-radius:26px;padding:8px 8px 6px 16px;gap:0 6px}
+  .pill .brand{order:1;margin:0}
+  .pill .pbtn{order:2;margin-left:auto}
+  .pill nav{order:3;flex-basis:100%;margin-left:-8px}
+  .hero{padding-top:150px}
 }

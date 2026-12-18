@@ -148,3 +148,20 @@ sup .fnref{vertical-align:super;font-size:.62em;min-width:1.6em;min-height:1.6em
   .anim .reveal.in{opacity:1;transform:none}
 }
 @media print{.allstyles,.progress{display:none}}
+
+/* sticky header */
+:root{--hh:4.4rem}
+html{scroll-padding-top:calc(var(--hh) + .75rem)}
+.masthead{position:sticky;top:0;z-index:45;background:var(--paper)}
+.progress{z-index:46}
+.masthead-in{align-items:center;padding-top:.6rem;padding-bottom:.6rem}
+.masthead nav{margin-left:auto}
+.masthead .btn.pbtn{min-height:2.4rem;padding:.2rem 1.05rem;font-size:1.1rem;display:inline-flex;align-items:center;margin-left:.5rem;box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--accent)}
+@media (max-width:640px){
+  :root{--hh:6rem}
+  .masthead-in{padding-top:.4rem;padding-bottom:.4rem;gap:.1rem 1rem}
+  .masthead .brand{order:1}
+  .masthead .btn.pbtn{order:2;margin-left:auto}
+  .masthead nav{order:3;flex-basis:100%;margin-left:0}
+  .masthead nav a{margin-left:0;margin-right:1.4rem}
+}
