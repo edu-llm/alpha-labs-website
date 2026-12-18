@@ -1,17 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="lab" class="fx-reveal fx-transitions fx-story fx-count">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research · Alpha Labs</title>
   <meta name="description" content="Our research agenda: small language models for tutoring, personalized learning paths, and culturally grounded AI for education.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/inter-latin-85f3b6.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/source-serif-4-latin-554d1c.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jetbrains-mono-latin-559371.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="stylesheet" href="/styles.css">
+  <script src="/main.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
   <div class="wrap">
@@ -26,13 +29,13 @@
   </div>
 </header>
 
-<main>
+<main id="main">
 
   <div class="page-head">
     <div class="wrap">
       <p class="eyebrow">Research</p>
       <h1>Our research agenda</h1>
-      <p class="lede">The questions driving our work, and how we test our answers. Papers, models, and evaluation sets will be published here.</p>
+      <p class="lede">The questions driving our work, and how we test our answers. Published papers will be linked here.</p>
     </div>
   </div>
 
@@ -100,7 +103,7 @@
       </div>
       <div>
         <div class="empty">
-          <p style="margin:0">First papers and model releases are planned for <span class="ph">[expected date or quarter]</span>.</p>
+          <p style="margin:0">First papers are planned for <span class="ph">[expected date or quarter]</span>.</p>
         </div>
         <p style="margin-top:20px"><a href="/contact">Contact us →</a></p>
       </div>
@@ -127,7 +130,7 @@
         <p style="margin-top:14px;max-width:28rem">Small language models for education, built to run locally and respect local culture.</p>
       </div>
       <div>
-        <h4>Site</h4>
+        <h2 class="footer-heading">Site</h2>
         <ul>
           <li><a href="/research">Research</a></li>
           <li><a href="/about">About</a></li>
@@ -136,12 +139,11 @@
       </div>
     </div>
     <div class="footer-base">
-      <span>© 2026 Alpha Labs</span>
+      <span>© 2026 Alpha Labs · <a href="/accessibility">Accessibility</a> · <a href="/privacy">Privacy</a></span>
       <span>Contact: <a href="mailto:benjamin.royston@labs.alpha.school">benjamin.royston@labs.alpha.school</a></span>
     </div>
   </div>
 </footer>
 
-<script src="/main.js"></script>
 </body>
 </html>

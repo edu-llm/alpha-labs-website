@@ -1,17 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="lab" class="fx-reveal fx-transitions fx-story fx-count">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact · Alpha Labs</title>
   <meta name="description" content="Partner with Alpha Labs, collaborate on research, or join the team.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/inter-latin-85f3b6.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/source-serif-4-latin-554d1c.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jetbrains-mono-latin-559371.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="stylesheet" href="/styles.css">
+  <script src="/main.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
   <div class="wrap">
@@ -26,7 +29,7 @@
   </div>
 </header>
 
-<main>
+<main id="main">
 
   <div class="page-head">
     <div class="wrap">
@@ -41,21 +44,21 @@
       <div class="cards">
         <div class="card" id="partners">
           <p class="eyebrow">Schools &amp; ministries</p>
-          <h3>Partner with us</h3>
+          <h2>Partner with us</h2>
           <p>You run a school, a school network, or an education program and want a tutor that works for your students, in your language, on your own hardware.</p>
           <p>It helps to tell us your country, the age range of your students, and what internet and devices you have today.</p>
           <p class="card-foot">Email <a href="mailto:benjamin.royston@labs.alpha.school?subject=Partnership%20inquiry">benjamin.royston@labs.alpha.school</a></p>
         </div>
         <div class="card" id="research">
           <p class="eyebrow">Researchers</p>
-          <h3>Collaborate on research</h3>
+          <h2>Collaborate on research</h2>
           <p>You work on language models, multilingual NLP, learning science, or education policy and see overlap with what we're doing.</p>
           <p>Send a short note about your work and the question you'd want to explore together.</p>
           <p class="card-foot">Email <a href="mailto:benjamin.royston@labs.alpha.school?subject=Research%20collaboration">benjamin.royston@labs.alpha.school</a></p>
         </div>
         <div class="card" id="join">
           <p class="eyebrow">Careers</p>
-          <h3>Join the team</h3>
+          <h2>Join the team</h2>
           <p>We're looking for ML researchers and engineers who care about education. Experience with training or evaluating models matters more than credentials.</p>
           <p>Send a resume or GitHub link and a few lines on why this work interests you.</p>
           <p class="card-foot">Email <a href="mailto:benjamin.royston@labs.alpha.school?subject=Application">benjamin.royston@labs.alpha.school</a></p>
@@ -87,7 +90,7 @@
         <p style="margin-top:14px;max-width:28rem">Small language models for education, built to run locally and respect local culture.</p>
       </div>
       <div>
-        <h4>Site</h4>
+        <h2 class="footer-heading">Site</h2>
         <ul>
           <li><a href="/research">Research</a></li>
           <li><a href="/about">About</a></li>
@@ -96,12 +99,11 @@
       </div>
     </div>
     <div class="footer-base">
-      <span>© 2026 Alpha Labs</span>
+      <span>© 2026 Alpha Labs · <a href="/accessibility">Accessibility</a> · <a href="/privacy">Privacy</a></span>
       <span>Contact: <a href="mailto:benjamin.royston@labs.alpha.school">benjamin.royston@labs.alpha.school</a></span>
     </div>
   </div>
 </footer>
 
-<script src="/main.js"></script>
 </body>
 </html>

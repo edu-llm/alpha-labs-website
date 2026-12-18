@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="lab" class="fx-reveal fx-transitions fx-story fx-count">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,12 +9,15 @@
   <meta property="og:description" content="Small language models for every classroom: run locally, personalized to each student, aware of local culture.">
   <meta property="og:type" content="website">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/inter-latin-85f3b6.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/source-serif-4-latin-554d1c.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jetbrains-mono-latin-559371.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="stylesheet" href="/styles.css">
+  <script src="/main.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
   <div class="wrap">
@@ -29,14 +32,14 @@
   </div>
 </header>
 
-<main>
+<main id="main">
 
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow">Alpha Labs · Research</p>
         <h1>Small language models for every classroom.</h1>
-        <p class="lede">We build compact, open models that schools can run on their own hardware. Each one adapts to the student in front of it and reflects the culture of the country it's used in.</p>
+        <p class="lede">We build compact models that schools can run on their own hardware. Each one adapts to the student in front of it and reflects the culture of the country it's used in.</p>
         <div class="actions">
           <a class="btn btn-primary" href="/research">Read our research agenda</a>
           <a class="btn btn-secondary" href="/about">About us</a>
@@ -47,12 +50,12 @@
         <div class="demo-head">
           <span data-place>Nairobi, Kenya · English</span>
           <div class="demo-tabs" role="tablist" aria-label="Choose a location">
-            <button role="tab" data-locale="nairobi" aria-selected="true">Nairobi</button>
-            <button role="tab" data-locale="monterrey" aria-selected="false">Monterrey</button>
-            <button role="tab" data-locale="austin" aria-selected="false">Austin</button>
+            <button role="tab" id="tab-nairobi" aria-controls="demo-panel" data-locale="nairobi" aria-selected="true" tabindex="0">Nairobi</button>
+            <button role="tab" id="tab-monterrey" aria-controls="demo-panel" data-locale="monterrey" aria-selected="false" tabindex="-1">Monterrey</button>
+            <button role="tab" id="tab-austin" aria-controls="demo-panel" data-locale="austin" aria-selected="false" tabindex="-1">Austin</button>
           </div>
         </div>
-        <div class="demo-body" aria-live="polite">
+        <div class="demo-body" id="demo-panel" role="tabpanel" aria-labelledby="tab-nairobi" aria-live="polite">
           <div class="msg student">
             <div class="msg-label">Student, age 9</div>
             <div class="msg-text" data-student>I don't get why 1/3 is bigger than 1/4. Four is bigger than three.</div>
@@ -65,6 +68,13 @@
       </figure>
     </div>
   </section>
+
+  <div class="greetings" aria-hidden="false">
+    <div class="greetings-marquee" aria-hidden="true">
+      <div class="greetings-track"><div class="greetings-set"><span lang="en">Hello</span><span lang="sw">Habari</span><span lang="es">Hola</span><span lang="fr">Bonjour</span><span lang="hi">नमस्ते</span><span lang="zh">你好</span><span lang="ar" dir="rtl">مرحبا</span><span lang="pt">Olá</span><span lang="tr">Merhaba</span><span lang="vi">Xin chào</span><span lang="zu">Sawubona</span><span lang="ja">こんにちは</span><span lang="ko">안녕하세요</span><span lang="ru">Привет</span></div><div class="greetings-set" data-dup><span lang="en">Hello</span><span lang="sw">Habari</span><span lang="es">Hola</span><span lang="fr">Bonjour</span><span lang="hi">नमस्ते</span><span lang="zh">你好</span><span lang="ar" dir="rtl">مرحبا</span><span lang="pt">Olá</span><span lang="tr">Merhaba</span><span lang="vi">Xin chào</span><span lang="zu">Sawubona</span><span lang="ja">こんにちは</span><span lang="ko">안녕하세요</span><span lang="ru">Привет</span></div></div>
+    </div>
+    <button type="button" class="greetings-toggle" aria-pressed="false">Pause animation</button>
+  </div>
 
   <section id="why">
     <div class="wrap split">
@@ -79,15 +89,15 @@
         </div>
         <dl class="stats">
           <div>
-            <dt>272M</dt>
+            <dt><span class="visually-hidden">272M</span><span aria-hidden="true" data-count="272" data-suffix="M">272M</span></dt>
             <dd>children and young people are out of school worldwide. <a href="https://www.uis.unesco.org/en/publication/sdg-4-scorecard-countries-track-education-targets">UNESCO, 2025</a></dd>
           </div>
           <div>
-            <dt>44M</dt>
+            <dt><span class="visually-hidden">44M</span><span aria-hidden="true" data-count="44" data-suffix="M">44M</span></dt>
             <dd>more teachers are needed by 2030 to give every child a primary and secondary education. <a href="https://www.unesco.org/en/articles/global-report-teachers-what-you-need-know">UNESCO, 2024</a></dd>
           </div>
           <div>
-            <dt>70%</dt>
+            <dt><span class="visually-hidden">70%</span><span aria-hidden="true" data-count="70" data-suffix="%">70%</span></dt>
             <dd>of 10-year-olds in low- and middle-income countries can't read and understand a simple text. <a href="https://www.worldbank.org/en/topic/education/publication/state-of-global-learning-poverty">World Bank, 2022</a></dd>
           </div>
         </dl>
@@ -168,6 +178,87 @@
     </div>
   </section>
 
+  <svg class="sv-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <g id="st1">
+        <rect class="sv-frame" x="1" y="1" width="218" height="178" rx="12"/>
+        <circle class="sv-badge" cx="22" cy="22" r="10"/><text class="sv-num" x="22" y="26" text-anchor="middle">1</text>
+        <path class="sv-l" d="M30 148H196"/>
+        <path class="sv-l" d="M28 90 76 58l48 32"/>
+        <rect class="sv-l" x="36" y="90" width="80" height="58"/>
+        <rect class="sv-l" x="68" y="116" width="18" height="32"/>
+        <rect class="sv-l" x="46" y="102" width="14" height="14"/><rect class="sv-l" x="92" y="102" width="14" height="14"/>
+        <rect class="sv-l sv-a" x="136" y="104" width="52" height="34" rx="4"/>
+        <path class="sv-l sv-a" d="M162 138v8M150 146h24M145 114h20M145 122h30"/>
+      </g>
+      <g id="st2">
+        <rect class="sv-frame" x="1" y="1" width="218" height="178" rx="12"/>
+        <circle class="sv-badge" cx="22" cy="22" r="10"/><text class="sv-num" x="22" y="26" text-anchor="middle">2</text>
+        <path class="sv-l" d="M62 120h86a24 24 0 0 0 2-47 34 34 0 0 0-64-8 28 28 0 0 0-24 55z"/>
+        <path class="sv-l sv-a" d="M50 52 170 142" stroke-width="3"/>
+        <rect class="sv-l sv-a" x="164" y="112" width="30" height="24" rx="3"/>
+        <path class="sv-l sv-a" d="M170 112v-6a9 9 0 0 1 18 0v6"/>
+      </g>
+      <g id="st3">
+        <rect class="sv-frame" x="1" y="1" width="218" height="178" rx="12"/>
+        <circle class="sv-badge" cx="22" cy="22" r="10"/><text class="sv-num" x="22" y="26" text-anchor="middle">3</text>
+        <circle class="sv-l sv-a" cx="80" cy="96" r="44"/>
+        <ellipse class="sv-l" cx="80" cy="96" rx="18" ry="44"/>
+        <path class="sv-l" d="M36 96h88M44 72h72M44 120h72"/>
+        <text class="sv-glyph" x="150" y="66">Aa</text><text class="sv-glyph" x="176" y="102">你</text>
+        <text class="sv-glyph" x="150" y="138" dir="rtl">ع</text><text class="sv-glyph" x="182" y="140">ñ</text>
+      </g>
+      <g id="st4">
+        <rect class="sv-frame" x="1" y="1" width="218" height="178" rx="12"/>
+        <circle class="sv-badge" cx="22" cy="22" r="10"/><text class="sv-num" x="22" y="26" text-anchor="middle">4</text>
+        <path class="sv-l" d="M34 96C76 96 84 50 148 50M34 96H148M34 96C76 96 84 142 148 142"/>
+        <path class="sv-l sv-a" d="M34 96C76 96 84 50 148 50" stroke-width="3"/>
+        <circle class="sv-dot" cx="34" cy="96" r="6"/><circle class="sv-dot" cx="92" cy="66" r="5"/><circle class="sv-dot" cx="92" cy="96" r="5"/><circle class="sv-dot" cx="92" cy="126" r="5"/>
+        <g class="sv-l"><circle cx="170" cy="46" r="7"/><path d="M158 66a12 12 0 0 1 24 0z"/>
+        <circle cx="170" cy="92" r="7"/><path d="M158 112a12 12 0 0 1 24 0z"/>
+        <circle cx="170" cy="138" r="7"/><path d="M158 158a12 12 0 0 1 24 0z"/></g>
+      </g>
+    </defs>
+  </svg>
+
+  <section class="story" id="how" aria-labelledby="story-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">In practice</p>
+        <h2 id="story-title">How it works in a school</h2>
+      </div>
+      <div class="story-grid">
+        <div class="story-visual">
+          <svg viewBox="0 0 470 390" role="img" aria-label="Diagram in four stages: a school with one computer; a crossed-out cloud showing it works offline; a globe with local languages; and students each following their own learning path.">
+            <g class="stage" data-stage="1" transform="translate(10,10)"><use href="#st1"/></g><g class="stage" data-stage="2" transform="translate(240,10)"><use href="#st2"/></g><g class="stage" data-stage="3" transform="translate(10,200)"><use href="#st3"/></g><g class="stage" data-stage="4" transform="translate(240,200)"><use href="#st4"/></g>
+          </svg>
+        </div>
+        <ol class="story-steps">
+        <li class="story-step" data-step="1">
+          <svg class="mini" viewBox="0 0 220 180" aria-hidden="true" focusable="false"><use href="#st1"/></svg>
+          <h3>A school sets up one machine</h3>
+          <p>The model runs on a single computer in the building.</p>
+        </li>
+        <li class="story-step" data-step="2">
+          <svg class="mini" viewBox="0 0 220 180" aria-hidden="true" focusable="false"><use href="#st2"/></svg>
+          <h3>It works offline</h3>
+          <p>No internet is needed during class. Student data stays at the school.</p>
+        </li>
+        <li class="story-step" data-step="3">
+          <svg class="mini" viewBox="0 0 220 180" aria-hidden="true" focusable="false"><use href="#st3"/></svg>
+          <h3>It's tuned to the place</h3>
+          <p>Local language, national curriculum, local examples and values.</p>
+        </li>
+        <li class="story-step" data-step="4">
+          <svg class="mini" viewBox="0 0 220 180" aria-hidden="true" focusable="false"><use href="#st4"/></svg>
+          <h3>Each student gets their own path</h3>
+          <p>It tracks what each student has mastered and adapts what comes next. Teachers see progress and stay in charge.</p>
+        </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
   <section class="section-soft">
     <div class="wrap split">
       <div>
@@ -225,7 +316,7 @@
         <p style="margin-top:14px;max-width:28rem">Small language models for education, built to run locally and respect local culture.</p>
       </div>
       <div>
-        <h4>Site</h4>
+        <h2 class="footer-heading">Site</h2>
         <ul>
           <li><a href="/research">Research</a></li>
           <li><a href="/about">About</a></li>
@@ -234,12 +325,11 @@
       </div>
     </div>
     <div class="footer-base">
-      <span>© 2026 Alpha Labs</span>
+      <span>© 2026 Alpha Labs · <a href="/accessibility">Accessibility</a> · <a href="/privacy">Privacy</a></span>
       <span>Contact: <a href="mailto:benjamin.royston@labs.alpha.school">benjamin.royston@labs.alpha.school</a></span>
     </div>
   </div>
 </footer>
 
-<script src="/main.js"></script>
 </body>
 </html>

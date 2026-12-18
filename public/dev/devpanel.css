@@ -1,0 +1,13 @@
+/* Local-only design panel. Self-contained colors so it reads on every theme. */
+.dp { position: fixed; right: 16px; bottom: 16px; z-index: 1000; font: 14px/1.4 system-ui, sans-serif; color: #111; }
+.dp * { box-sizing: border-box; }
+.dp-toggle { font: inherit; font-weight: 600; min-height: 36px; min-width: 44px; padding: 6px 14px; border-radius: 999px; border: 1px solid #111; background: #fff; color: #111; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,.25); }
+.dp-body { margin-bottom: 8px; width: 240px; max-height: 70vh; overflow: auto; padding: 12px 14px; background: #fff; color: #111; border: 1px solid #111; border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.3); }
+.dp-body[hidden] { display: none; }
+.dp fieldset { border: 0; margin: 0 0 10px; padding: 0; }
+.dp legend { font-weight: 700; padding: 0; margin-bottom: 4px; }
+.dp label { display: flex; align-items: center; gap: 8px; min-height: 28px; padding: 2px 0; cursor: pointer; }
+.dp input { width: 18px; height: 18px; margin: 0; accent-color: #1000ff; }
+.dp button:focus-visible, .dp input:focus-visible { outline: 3px solid #1000ff; outline-offset: 2px; box-shadow: 0 0 0 5px #fff; }
+.dp-note { margin: 0; font-size: 12px; color: #444; }
+.dp-note a { color: #1000ff; font-weight: 600; }
