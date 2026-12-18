@@ -12,3 +12,4 @@
 - **2026-11-26:** Built static site (Home, Research, About, Contact, 404) and deployed to Cloudflare Workers. Chose Workers over legacy Pages because Cloudflare is merging Pages into Workers.
 - **2026-12-17:** Researched web effects. Chose CSS-native motion over libraries for speed, accessibility and credibility.
 - **2026-12-17:** On `design-lab`: four themes (Lab, Editorial, Classroom, Midnight), scroll reveals, page transitions, "How it works" scrollytelling, count-up stats, cursor glow with a wispy trail (kept faint so content stays the focus), local-only dev panel. Fonts self-hosted (no third-party requests). Added accessibility statement and privacy policy drafts. Lighthouse accessibility fixes (heading order, underlined footer links).
+- **2026-12-18:** Reworked the cursor effect into a lagging "pinch" shading, then turned it off by default (may distract educators). Code kept; can be re-enabled from the dev panel.

@@ -12,7 +12,8 @@
   try { q = new URLSearchParams(location.search).get("theme"); } catch (e) {}
   var theme = THEMES.indexOf(q) > -1 ? q : (THEMES.indexOf(saved.theme) > -1 ? saved.theme : null);
   if (theme) h.setAttribute("data-theme", theme);
-  if (saved.fx) FX.forEach(function (k) { h.classList.toggle("fx-" + k, saved.fx[k] !== false); });
+  // Cursor effect ("glow") is off by default; everything else is on unless switched off in the dev panel
+  if (saved.fx) FX.forEach(function (k) { h.classList.toggle("fx-" + k, k === "glow" ? saved.fx[k] === true : saved.fx[k] !== false); });
   if (saved.reduce) h.classList.add("reduce-motion");
 
   // Dev panel: local only, never deployed (public/dev is in .assetsignore)
@@ -119,20 +120,16 @@ function alphaReducedMotion() {
   });
 })();
 
-// Cursor glow with a wispy trail (all themes, mouse only).
-// A soft core follows the pointer; movement sheds soft "puffs" on a canvas that expand, drift and fade,
-// blending into a continuous cloud-like tail. Nothing runs while the mouse is still and the trail has faded.
+// Cursor "pinch": a soft dimple of shading (multiply) at the pointer, as if the page were being picked up.
+// A chain of followers each eases toward the previous one, so fast moves smear into a tapering tail that
+// catches up and contracts into one dimple. Fades out after ~1.5s idle. Mouse only; rAF only while visible.
 (function () {
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   var root = document.documentElement;
   var canvas = document.createElement("canvas");
-  canvas.className = "cursor-trail";
+  canvas.className = "cursor-pinch";
   canvas.setAttribute("aria-hidden", "true");
-  var core = document.createElement("div");
-  core.className = "cursor-glow";
-  core.setAttribute("aria-hidden", "true");
   document.body.appendChild(canvas);
-  document.body.appendChild(core);
   var ctx = canvas.getContext("2d");
   var dpr = 1, W = 0, H = 0;
   function resize() {
@@ -144,76 +141,68 @@ function alphaReducedMotion() {
   resize();
   window.addEventListener("resize", resize);
 
-  // Soft round sprite in the theme's glow color, rebuilt when the theme changes
-  var sprite = document.createElement("canvas"), spriteColor = "";
-  sprite.width = sprite.height = 128;
-  function refreshSprite() {
-    var c = getComputedStyle(root).getPropertyValue("--glow").trim() || "rgba(16,0,255,0.06)";
-    if (c === spriteColor) return;
-    spriteColor = c;
-    var m = c.match(/rgba?\(([^)]+)\)/), parts = m ? m[1].split(",") : ["16", "0", "255"];
-    var rgb = parts.slice(0, 3).join(",");
-    var s = sprite.getContext("2d");
-    s.clearRect(0, 0, 128, 128);
-    var g = s.createRadialGradient(64, 64, 0, 64, 64, 64);
-    g.addColorStop(0, "rgba(" + rgb + ",1)");
-    g.addColorStop(0.45, "rgba(" + rgb + ",0.45)");
-    g.addColorStop(1, "rgba(" + rgb + ",0)");
-    s.fillStyle = g;
-    s.fillRect(0, 0, 128, 128);
-    baseAlpha = Math.min(parseFloat(parts[3] || "0.08") * 0.22, 0.035);
-  }
-  var baseAlpha = 0.1;
+  var N = 14, EASE = 0.4, RADIUS = 300, IDLE = 1500;
+  var fx = [], fy = [], i;
+  for (i = 0; i < N; i++) { fx.push(0); fy.push(0); }
 
-  var puffs = [], x = 0, y = 0, lx = null, ly = null, cx = 0, cy = 0, raf = null, on = false, last = 0;
-  function emit(px, py, vx, vy) {
-    var speed = Math.min(Math.sqrt(vx * vx + vy * vy), 60) || 1;
-    // scatter each puff a little to the side of the path so the tail breaks into wisps instead of a tube
-    var nx = -vy / speed, ny = vx / speed, off = (Math.random() - 0.5) * 36;
-    puffs.push({
-      x: px + nx * off, y: py + ny * off,
-      // drift: opposite to travel plus a sideways curl, so the tail streams out like smoke
-      vx: -vx * 0.03 + (Math.random() - 0.5) * 1.4,
-      vy: -vy * 0.03 + (Math.random() - 0.5) * 1.4 - 0.2,
-      r: (80 + speed * 1.4) * (0.7 + Math.random() * 0.6),
-      grow: 1 + Math.random() * 1.2,
-      life: 0, max: 700 + Math.random() * 500
-    });
-    if (puffs.length > 140) puffs.shift();
+  // Soft sprite: deepest at the centre, smooth (gaussian-like) falloff, no edge. Rebuilt on theme change.
+  var sprite = document.createElement("canvas"), spriteKey = "", peak = 0.08;
+  sprite.width = sprite.height = 256;
+  function refresh() {
+    var c = getComputedStyle(root).getPropertyValue("--pinch").trim() || "rgba(16,0,60,0.08)";
+    if (c === spriteKey) return;
+    spriteKey = c;
+    var p = (c.match(/rgba?\(([^)]+)\)/) || [0, "16,0,60,0.08"])[1].split(",");
+    var rgb = p.slice(0, 3).join(",");
+    peak = parseFloat(p[3] || "0.08");
+    var s = sprite.getContext("2d");
+    s.clearRect(0, 0, 256, 256);
+    var g = s.createRadialGradient(128, 128, 0, 128, 128, 128);
+    for (var k = 0; k <= 10; k++) {
+      var t = k / 10;
+      g.addColorStop(t, "rgba(" + rgb + "," + Math.exp(-3.2 * t * t) * (1 - t * t * t * t) + ")");
+    }
+    s.fillStyle = g;
+    s.fillRect(0, 0, 256, 256);
   }
+
+  var tx = 0, ty = 0, on = false, level = 0, lastMove = 0, raf = null, last = 0;
   function frame(t) {
     var dt = last ? Math.min(t - last, 50) : 16; last = t;
-    cx += (x - cx) * 0.25; cy += (y - cy) * 0.25;
-    core.style.transform = "translate3d(" + cx + "px," + cy + "px,0)";
-    ctx.clearRect(0, 0, W, H);
-    for (var i = puffs.length - 1; i >= 0; i--) {
-      var p = puffs[i];
-      p.life += dt;
-      if (p.life >= p.max) { puffs.splice(i, 1); continue; }
-      var k = p.life / p.max;
-      p.x += p.vx * dt * 0.06; p.y += p.vy * dt * 0.06;
-      p.vx *= 0.985; p.vy *= 0.985;
-      var r = p.r * (1 + k * p.grow);
-      ctx.globalAlpha = baseAlpha * (1 - k) * (1 - k);
-      ctx.drawImage(sprite, p.x - r, p.y - r, r * 2, r * 2);
+    var ease = 1 - Math.pow(1 - EASE, dt / 16.7);
+    var px = tx, py = ty, moving = false;
+    for (var j = 0; j < N; j++) {
+      fx[j] += (px - fx[j]) * ease; fy[j] += (py - fy[j]) * ease;
+      if (Math.abs(px - fx[j]) > 0.5 || Math.abs(py - fy[j]) > 0.5) moving = true;
+      px = fx[j]; py = fy[j];
     }
-    ctx.globalAlpha = 1;
-    raf = (puffs.length || Math.abs(x - cx) > 0.5 || Math.abs(y - cy) > 0.5) ? requestAnimationFrame(frame) : (last = 0, null);
+    var want = on && t - lastMove < IDLE ? 1 : 0;
+    level += (want - level) * (want ? 0.12 : 0.05) * (dt / 16.7);
+    ctx.clearRect(0, 0, W, H);
+    if (level > 0.01) {
+      // head is darkest and largest; followers are weaker and slightly smaller, so the tail tapers
+      for (var k = N - 1; k >= 0; k--) {
+        var f = k / (N - 1);
+        var r = RADIUS * (1 - 0.35 * f);
+        ctx.globalAlpha = Math.min(1, peak * level * (0.34 - 0.2 * f) * 1.2);
+        ctx.drawImage(sprite, fx[k] - r, fy[k] - r, r * 2, r * 2);
+      }
+      ctx.globalAlpha = 1;
+    }
+    if (level > 0.01 || moving || want) raf = requestAnimationFrame(frame);
+    else { raf = null; last = 0; ctx.clearRect(0, 0, W, H); }
   }
   document.addEventListener("pointermove", function (e) {
     if (e.pointerType !== "mouse" || alphaReducedMotion() || !root.classList.contains("fx-glow")) return;
-    x = e.clientX; y = e.clientY;
-    if (!on) { on = true; cx = x; cy = y; lx = x; ly = y; refreshSprite(); core.classList.add("is-on"); }
-    var dx = x - lx, dy = y - ly, d = Math.sqrt(dx * dx + dy * dy);
-    // fill in puffs along the path so fast moves still give a continuous wisp
-    var steps = Math.min(Math.floor(d / 22), 6);
-    for (var s = 1; s <= steps; s++) emit(lx + dx * s / steps, ly + dy * s / steps, dx, dy);
-    if (d > 2 && !steps) emit(x, y, dx, dy);
-    lx = x; ly = y;
+    tx = e.clientX; ty = e.clientY; lastMove = performance.now();
+    if (!on) {
+      on = true; refresh();
+      for (var j = 0; j < N; j++) { fx[j] = tx; fy[j] = ty; }
+    }
     if (!raf) raf = requestAnimationFrame(frame);
   }, { passive: true });
-  root.addEventListener("mouseleave", function () { on = false; core.classList.remove("is-on"); });
-  new MutationObserver(function () { spriteColor = ""; if (on) refreshSprite(); })
+  root.addEventListener("mouseleave", function () { on = false; });
+  new MutationObserver(function () { spriteKey = ""; if (on) refresh(); })
     .observe(root, { attributes: true, attributeFilter: ["data-theme"] });
 })();
 

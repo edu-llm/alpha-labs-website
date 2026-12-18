@@ -10,3 +10,4 @@
 .dp input { width: 18px; height: 18px; margin: 0; accent-color: #1000ff; }
 .dp button:focus-visible, .dp input:focus-visible { outline: 3px solid #1000ff; outline-offset: 2px; box-shadow: 0 0 0 5px #fff; }
 .dp-note { margin: 0; font-size: 12px; color: #444; }
+.dp-note a { color: #1000ff; font-weight: 600; }

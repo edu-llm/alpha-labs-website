@@ -22,7 +22,7 @@
   --header-bg: rgba(255, 255, 255, 0.92);
   --header-solid: #ffffff;
   --grid: rgba(16, 0, 255, 0.06);
-  --glow: rgba(16, 0, 255, 0.06);
+  --pinch: rgba(16, 0, 90, 0.10);
 
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -42,7 +42,7 @@
 
 /* 2. Editorial Paper */
 :root[data-theme="editorial"] {
-  --glow: rgba(214, 150, 70, 0.14);
+  --pinch: rgba(110, 60, 10, 0.11);
   --ink: #0e1330;
   --ink-2: #30364b;
   --muted: #5b5f70;
@@ -65,7 +65,7 @@
 
 /* 3. Warm Classroom */
 :root[data-theme="classroom"] {
-  --glow: rgba(176, 64, 36, 0.11);
+  --pinch: rgba(120, 40, 20, 0.11);
   --ink: #0c1b3d;
   --ink-2: #2d3a57;
   --muted: #586079;
@@ -88,7 +88,7 @@
 }
 
 /* 4. Midnight Signal: dark header + hero, light body */
-:root[data-theme="midnight"] { --progress: #5566ff; --glow: rgba(110, 130, 255, 0.16); }
+:root[data-theme="midnight"] { --progress: #5566ff; --pinch: rgba(10, 10, 60, 0.14); }
 :root[data-theme="midnight"] :is(.site-header, .hero) {
   --ink: #f3f5ff;
   --ink-2: #c5cae3;
@@ -661,35 +661,19 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
   pointer-events: none;
 }
 
-/* Cursor glow: a soft light that follows the mouse, leaving a wispy, cloud-like trail.
-   The core is a CSS element; the trail is drawn on a fixed canvas (puffs that spread, drift and fade).
-   Fine pointers only; off for reduced motion. Color comes from each theme's --glow token. */
-.cursor-glow, .cursor-trail { display: none; }
+/* Cursor pinch: soft shading that follows the mouse like a dimple in the page (multiply, so text stays dark).
+   Drawn on a fixed canvas by main.js. Fine pointers only; off for reduced motion. Color from each theme's --pinch. */
+.cursor-pinch { display: none; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :root.fx-glow:not(.reduce-motion) .cursor-trail {
+  :root.fx-glow:not(.reduce-motion) .cursor-pinch {
     display: block;
     position: fixed;
     inset: 0;
     width: 100%; height: 100%;
     pointer-events: none;
     z-index: 15;
-    mix-blend-mode: multiply; /* tints without washing out dark text */
+    mix-blend-mode: multiply;
   }
-  :root[data-theme="midnight"].fx-glow:not(.reduce-motion) .cursor-trail { mix-blend-mode: screen; }
-  :root.fx-glow:not(.reduce-motion) .cursor-glow {
-    display: block;
-    position: fixed;
-    top: 0; left: 0;
-    width: 520px; height: 520px; margin: -260px 0 0 -260px;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, var(--glow), transparent);
-    pointer-events: none;
-    z-index: 15;
-    opacity: 0;
-    transition: opacity 0.5s ease;
-    will-change: transform;
-  }
-  :root.fx-glow:not(.reduce-motion) .cursor-glow.is-on { opacity: 0.5; }
 }
 
 /* Editorial: serif lede, quieter chrome */
