@@ -47,3 +47,8 @@ grep -n 'class="ph"' public/*.html
 ```
 
 Remove the `.ph` styling only after every placeholder is replaced.
+
+## Branches
+
+- `main`: the live website. Deploy only from here.
+- `design-lab`: long-running branch for style experiments (designs/, demo scripts). Merge main into it to keep the demo current; move only a chosen style's changes to main.
