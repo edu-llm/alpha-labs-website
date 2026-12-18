@@ -3,6 +3,7 @@
 ## To do / open decisions
 - [x] Built 4 themes + effects on `design-lab` with a local-only dev panel
 - [ ] Pick the final theme, then merge `design-lab` into `main` and deploy
+- [ ] Keep the Atlas map scrollytelling (dotted world map that zooms/pins Nairobi, Monterrey, Austin as you scroll) in whichever style is chosen, if it fits — user liked it (2026-12-18)
 - [ ] Contact forms: choose review method (admin page + email vs Google Sheet), resume uploads or not
 - [ ] Fill remaining placeholders (team, founding date, city, release date)
 - [ ] Decide final workers.dev address or buy a domain

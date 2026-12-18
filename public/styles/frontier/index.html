@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Alpha Labs · Frontier</title>
+<meta name="description" content="Alpha Labs builds small language models that schools can run locally, adapt to each student, and that reflect the culture of the place they are used.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="pill">
+    <a class="brand" href="/styles/frontier/"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><defs><radialGradient id="lg" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#cfd8ff"/><stop offset="1" stop-color="#3d4dff"/></radialGradient></defs><circle cx="11" cy="11" r="10" fill="url(#lg)"/></svg>Alpha Labs</a>
+    <nav aria-label="Main"><a href="/research">Research</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
+    <a class="pbtn" href="/contact#partners">Partner with us</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="h1">
+    <div class="orb" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><span class="ring"></span></div>
+    <div class="wrap hero-in">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Alpha Labs · Research</p>
+      <h1 id="h1">Small language models for every classroom.</h1>
+      <p class="lede">We build compact models that schools can run on their own hardware. Each one adapts to the student in front of it and reflects the culture of the country it's used in.</p>
+      <p class="actions"><a class="btn primary" href="/research">Read our research agenda</a><a class="btn" href="/about">About us</a></p>
+
+      <figure class="demo" aria-label="Example of a tutor answering the same question for students in different countries">
+        <div class="demo-head">
+          <span class="place" data-place>Nairobi, Kenya · English</span>
+          <div class="tabs" role="tablist" aria-label="Choose a location">
+            <button role="tab" id="t0" aria-controls="dp" data-i="0" aria-selected="true" tabindex="0">Nairobi</button>
+            <button role="tab" id="t1" aria-controls="dp" data-i="1" aria-selected="false" tabindex="-1">Monterrey</button>
+            <button role="tab" id="t2" aria-controls="dp" data-i="2" aria-selected="false" tabindex="-1">Austin</button>
+          </div>
+        </div>
+        <div class="demo-body" id="dp" role="tabpanel" aria-labelledby="t0" aria-live="polite">
+          <div class="msg s"><p class="lab">Student, age 9</p><p data-student>I don't get why 1/3 is bigger than 1/4. Four is bigger than three.</p></div>
+          <div class="msg t"><p class="lab">Tutor</p><p data-tutor>Good question. Say your mum makes two chapatis the same size. She shares one between 3 children and the other between 4. Which group gets the bigger piece each?</p></div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="greet" aria-label="Languages and greetings">
+    <div class="marq" data-marq aria-hidden="true">
+      <div class="track">
+        <div class="set"><span lang="en">Hello</span><span lang="sw">Habari</span><span lang="es">Hola</span><span lang="fr">Bonjour</span><span lang="hi">नमस्ते</span><span lang="zh">你好</span><span lang="ar" dir="rtl">مرحبا</span><span lang="pt">Olá</span><span lang="tr">Merhaba</span><span lang="vi">Xin chào</span><span lang="zu">Sawubona</span><span lang="ja">こんにちは</span><span lang="ko">안녕하세요</span><span lang="ru">Привет</span></div>
+        <div class="set"><span lang="en">Hello</span><span lang="sw">Habari</span><span lang="es">Hola</span><span lang="fr">Bonjour</span><span lang="hi">नमस्ते</span><span lang="zh">你好</span><span lang="ar" dir="rtl">مرحبا</span><span lang="pt">Olá</span><span lang="tr">Merhaba</span><span lang="vi">Xin chào</span><span lang="zu">Sawubona</span><span lang="ja">こんにちは</span><span lang="ko">안녕하세요</span><span lang="ru">Привет</span></div>
+      </div>
+    </div>
+    <button type="button" class="pause" data-pause aria-pressed="false">Pause animation</button>
+  </section>
+
+  <section class="why wrap" id="why" aria-labelledby="why-h">
+    <p class="eyebrow">Why it matters</p>
+    <h2 id="why-h">A student's chances shouldn't depend on where they go to school.</h2>
+    <div class="two">
+      <p>Education is one of the strongest levers a country has, and access to it is still deeply uneven. Many schools can't hire enough teachers, or enough with specialized training. Classes run into the dozens, and a student who learns differently, or faster or slower than the rest, rarely gets one-on-one help.</p>
+      <p>A good tutor running on a school's own computer can change that. Every student gets patient, individual practice in their own language, and teachers get more time for the parts of the job that only people can do: mentoring, motivating, and knowing each child. For schools with the fewest resources it's an equalizer. For every student it's an accelerator.</p>
+    </div>
+    <dl class="stats">
+      <div class="card"><dt>272<span>M</span></dt><dd>children and young people are out of school worldwide. <a href="https://www.uis.unesco.org/en/publication/sdg-4-scorecard-countries-track-education-targets">UNESCO, 2025</a></dd></div>
+      <div class="card"><dt>44<span>M</span></dt><dd>more teachers are needed by 2030 to give every child a primary and secondary education. <a href="https://www.unesco.org/en/articles/global-report-teachers-what-you-need-know">UNESCO, 2024</a></dd></div>
+      <div class="card"><dt>70<span>%</span></dt><dd>of 10-year-olds in low- and middle-income countries can't read and understand a simple text. <a href="https://www.worldbank.org/en/topic/education/publication/state-of-global-learning-poverty">World Bank, 2022</a></dd></div>
+    </dl>
+  </section>
+
+  <section class="problem wrap" aria-labelledby="prob-h">
+    <p class="eyebrow">The problem</p>
+    <h2 id="prob-h">Today's AI tutors were built for a narrow slice of the world's students.</h2>
+    <div class="bento b3">
+      <article class="card"><p class="idx">01 · Access</p><h3>They need a data center and a fast connection.</h3><p>The largest models run on remote servers and are billed per use. Many schools have patchy internet, tight budgets, or rules about where student data can go. For them, a cloud-only tutor isn't a real option.</p></article>
+      <article class="card"><p class="idx">02 · Pace</p><h3>They teach every student the same way.</h3><p>A general chatbot doesn't know what a student has already mastered, where they got stuck last week, or how they learn best. Without that, it can't plan a path through the material for one particular child.</p></article>
+      <article class="card"><p class="idx">03 · Culture</p><h3>They don't adapt to local culture.</h3><p>Values, customs, and expectations differ from one country to the next. A general model brings the same examples, framing, and assumptions to every student, wherever they are. Good teachers adjust to the community they teach in, and a tutor should too.</p></article>
+    </div>
+  </section>
+
+  <section class="build wrap" aria-labelledby="build-h">
+    <p class="eyebrow">What we're building</p>
+    <h2 id="build-h">Three lines of work, one goal: a tutor any school can own.</h2>
+    <div class="bento bb">
+      <article class="card big">
+        <svg class="art" viewBox="0 0 240 140" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="20" y="30" width="200" height="80" rx="8" opacity=".35"/><rect x="70" y="48" width="100" height="44" rx="6"/><rect x="92" y="62" width="56" height="16" rx="3" stroke="#8ea2ff"/><path d="M40 110v14M200 110v14M70 124h100" opacity=".5"/></g></svg>
+        <p class="idx">Small models</p><h3>Models sized for a school, not a server farm</h3>
+        <p>We start from compact language models and fine-tune them for teaching. The target is a model that runs on hardware a school can buy and maintain, with no internet connection needed during class.</p>
+        <ul><li>Fine-tuning and distillation for tutoring tasks</li><li>Quantization for low-cost hardware</li><li>Benchmarks against much larger models on real lessons</li></ul>
+      </article>
+      <article class="card">
+        <p class="idx">Personalization</p><h3>A learning path for each student</h3>
+        <p>The model keeps track of what a student knows and adjusts what comes next: harder problems, a different explanation, or a step back to fill a gap. We measure success by what students learn, not how long they stay in the app.</p>
+        <ul><li>Mastery tracking and knowledge-gap detection</li><li>Choosing explanations that fit the learner</li><li>Pilots with partner schools</li></ul>
+      </article>
+      <article class="card">
+        <p class="idx">Cultural alignment</p><h3>Grounded in local values</h3>
+        <p>We work with teachers and families in each country to define what a good tutor sounds like there: the language, the examples, the norms around respect and authority, and the subjects that need care. Then we train and test against those standards.</p>
+        <ul><li>Country-specific evaluation sets built with local educators</li><li>Alignment to national curricula</li><li>Methods other teams can reuse for new countries</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="how-h" data-pin>
+    <div class="stage">
+      <div class="wrap how-grid">
+        <div class="how-l">
+          <p class="eyebrow">In practice</p>
+          <h2 id="how-h">How it works in a school</h2>
+          <ol class="rail" aria-hidden="true"><li class="on">01</li><li>02</li><li>03</li><li>04</li></ol>
+        </div>
+        <ol class="steps">
+          <li class="step on">
+            <svg viewBox="0 0 320 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M40 170h240M60 100l100-60 100 60"/><rect x="76" y="100" width="168" height="70"/><rect x="146" y="130" width="28" height="40"/><rect x="96" y="116" width="26" height="22"/><rect x="198" y="116" width="26" height="22"/></g><rect x="136" y="64" width="48" height="26" rx="4" fill="none" stroke="#8ea2ff" stroke-width="2.5"/><circle cx="160" cy="77" r="4" fill="#8ea2ff"/></svg>
+            <p class="n">01</p><h3>A school sets up one machine</h3><p>The model runs on a single computer in the building.</p>
+          </li>
+          <li class="step">
+            <svg viewBox="0 0 320 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M96 140h110a38 38 0 0 0 4-76 52 52 0 0 0-98-12 42 42 0 0 0-16 88z"/></g><path d="M80 40l170 130" stroke="#8ea2ff" stroke-width="4" fill="none"/><rect x="214" y="124" width="46" height="36" rx="5" fill="#05070d" stroke="#8ea2ff" stroke-width="2.5"/><path d="M224 124v-10a13 13 0 0 1 26 0v10" fill="none" stroke="#8ea2ff" stroke-width="2.5"/></svg>
+            <p class="n">02</p><h3>It works offline</h3><p>No internet is needed during class. Student data stays at the school.</p>
+          </li>
+          <li class="step">
+            <svg viewBox="0 0 320 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="120" cy="100" r="66"/><ellipse cx="120" cy="100" rx="26" ry="66"/><path d="M54 100h132M64 66h112M64 134h112"/></g><g fill="#8ea2ff" font-family="Geist,sans-serif" font-size="26" font-weight="600"><text x="214" y="70">Aa</text><text x="248" y="112">你</text><text x="214" y="150" dir="rtl">ع</text><text x="262" y="160">ñ</text></g></svg>
+            <p class="n">03</p><h3>It's tuned to the place</h3><p>Local language, national curriculum, local examples and values.</p>
+          </li>
+          <li class="step">
+            <svg viewBox="0 0 320 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M30 100C90 100 110 40 220 40M30 100H220M30 100C90 100 110 160 220 160" opacity=".6"/><path d="M30 100C90 100 110 40 220 40" stroke="#8ea2ff" stroke-width="3.5"/><circle cx="250" cy="40" r="9"/><path d="M234 66a16 16 0 0 1 32 0z"/><circle cx="250" cy="100" r="9"/><path d="M234 126a16 16 0 0 1 32 0z"/><circle cx="250" cy="160" r="9"/><path d="M234 186a16 16 0 0 1 32 0z"/></g><circle cx="30" cy="100" r="8" fill="#8ea2ff"/></svg>
+            <p class="n">04</p><h3>Each student gets their own path</h3><p>It tracks what each student has mastered and adapts what comes next. Teachers see progress and stay in charge.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="measure wrap" aria-labelledby="m-h">
+    <div class="m-l">
+      <p class="eyebrow">How we measure progress</p>
+      <h2 id="m-h">We hold our models to classroom outcomes.</h2>
+      <p class="muted">A model that scores well on a leaderboard but doesn't help a student learn isn't useful to us.</p>
+    </div>
+    <table>
+      <caption class="sr">How we measure progress</caption>
+      <thead><tr><th scope="col">Measure</th><th scope="col">What it tells us</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Learning gains</th><td>How much students improve on independent assessments compared with a baseline group.</td></tr>
+        <tr><th scope="row">Time to mastery</th><td>How long it takes a student to master a skill with the tutor's help.</td></tr>
+        <tr><th scope="row">Cultural fit</th><td>How local educators rate the model's responses on country-specific test sets.</td></tr>
+        <tr><th scope="row">Cost to run</th><td>Hardware and energy cost per student per year when hosted at a school.</td></tr>
+        <tr><th scope="row">Offline reliability</th><td>Whether the model works through a full school day with no connection.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="everywhere wrap" aria-labelledby="e-h">
+    <p class="eyebrow">Who it's for</p>
+    <h2 id="e-h">Built for schools everywhere.</h2>
+    <div class="two">
+      <p>Public or private, city or village, any country. A school should be able to run our models on its own hardware, pick the language and curriculum, and have a tutor that fits the values of its community.</p>
+      <p>We work with partner schools from the start, so what we build is shaped by real classrooms and real teachers rather than lab conditions. <a href="/research">See how we test our models →</a></p>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-h">
+    <div class="orb small" aria-hidden="true"><i class="o1"></i><i class="o2"></i></div>
+    <div class="wrap">
+      <h2 id="cta-h">Running a school, or studying how students learn?</h2>
+      <p>We're looking for partner schools, ministries, and researchers in any country who want models that fit their students. Tell us about your context.</p>
+      <p class="actions"><a class="btn primary xl" href="/contact#partners">Become a partner</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="fg">
+      <div><a class="brand" href="/styles/frontier/">Alpha Labs</a><p>Small language models for education, built to run locally and respect local culture.</p></div>
+      <nav aria-label="Site"><h2>Site</h2><ul><li><a href="/research">Research</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul></nav>
+      <div><h2>Contact</h2><p><a href="mailto:benjamin.royston@labs.alpha.school">benjamin.royston@labs.alpha.school</a></p></div>
+    </div>
+    <p class="base"><span>© 2026 Alpha Labs</span><span><a href="/accessibility">Accessibility</a> · <a href="/privacy">Privacy</a> <button type="button" class="pause mini" data-pause aria-pressed="false">Pause animation</button></span></p>
+  </div>
+</footer>
+<a class="allstyles" href="/styles/">← All styles</a>
+</body>
+</html>
