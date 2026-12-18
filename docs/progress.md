@@ -4,6 +4,7 @@
 - [x] Built 4 themes + effects on `design-lab` with a local-only dev panel
 - [ ] Pick the final theme, then merge `design-lab` into `main` and deploy
 - [ ] Keep the Atlas map scrollytelling (dotted world map that zooms/pins Nairobi, Monterrey, Austin as you scroll) in whichever style is chosen, if it fits — user liked it (2026-12-18)
+- [ ] Later (after the boss reviews everything — don't cut text yet): the site is text-heavy. It should hook people, not explain everything. Keep the main points on the page; move explanations into images (once we have them) or expandable "read more" sections. Copy must stay human-sounding and credible.
 - [ ] Contact forms: choose review method (admin page + email vs Google Sheet), resume uploads or not
 - [ ] Fill remaining placeholders (team, founding date, city, release date)
 - [ ] Decide final workers.dev address or buy a domain

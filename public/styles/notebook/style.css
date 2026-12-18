@@ -1,7 +1,7 @@
-@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/nb-normal-400.woff2) format('woff2');}
-@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/nb-normal-700.woff2) format('woff2');}
-@font-face{font-family:'Caveat';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/nb-normal-500.woff2) format('woff2');}
-@font-face{font-family:'Caveat';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/nb-normal-700.woff2) format('woff2');}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:block;src:url(fonts/nb-atkinson-normal-400.woff2) format('woff2');}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:block;src:url(fonts/nb-atkinson-normal-700.woff2) format('woff2');}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:500;font-display:block;src:url(fonts/nb-caveat-normal-500.woff2) format('woff2');}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:700;font-display:block;src:url(fonts/nb-caveat-normal-700.woff2) format('woff2');}
 :root{--paper:#fffdf4;--line:#d5e5f1;--ink:#232f3b;--muted:#4b5966;--blue:#1b56c4;--red:#b02a15;--hl:#ffe36e;
  --board:#24473a;--board2:#1c382e;--chalk:#f6f3e8;--ychalk:#f8e08a;--bchalk:#a8d8f0;--wood:#8a5a32;
  --body:"Atkinson Hyperlegible","Trebuchet MS",system-ui,sans-serif;--hand:"Caveat","Segoe Print","Bradley Hand",cursive}

@@ -1,6 +1,6 @@
-@font-face{font-family:'Public Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/publicsans-normal-400.woff2) format('woff2');}
-@font-face{font-family:'Public Sans';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/publicsans-normal-600.woff2) format('woff2');}
-@font-face{font-family:'Public Sans';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/publicsans-normal-700.woff2) format('woff2');}
+@font-face{font-family:'Public Sans';font-style:normal;font-weight:400;font-display:block;src:url(fonts/publicsans-normal-400.woff2) format('woff2');}
+@font-face{font-family:'Public Sans';font-style:normal;font-weight:600;font-display:block;src:url(fonts/publicsans-normal-600.woff2) format('woff2');}
+@font-face{font-family:'Public Sans';font-style:normal;font-weight:700;font-display:block;src:url(fonts/publicsans-normal-700.woff2) format('woff2');}
 :root{--navy:#0b2a4a;--navy2:#071c33;--soft:#f0f3f8;--rule:#d3dbe6;--text:#1a2533;--muted:#475a6e;--warm:#b04a00;--amber:#f2a950;
  --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Source Serif 4",Georgia,"Times New Roman",serif}
 *{box-sizing:border-box}

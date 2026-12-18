@@ -1,7 +1,7 @@
-@font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/ebg-italic-400.woff2) format('woff2');}
-@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ebg-normal-400.woff2) format('woff2');}
-@font-face{font-family:'EB Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ebg-normal-500.woff2) format('woff2');}
-@font-face{font-family:'EB Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ebg-normal-600.woff2) format('woff2');}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:block;src:url(fonts/ebg-italic-400.woff2) format('woff2');}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400;font-display:block;src:url(fonts/ebg-normal-400.woff2) format('woff2');}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:500;font-display:block;src:url(fonts/ebg-normal-500.woff2) format('woff2');}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:600;font-display:block;src:url(fonts/ebg-normal-600.woff2) format('woff2');}
 :root{
   --paper:#f5eedd; --paper2:#efe6d0; --ink:#1d1a16; --muted:#5b5246; --rule:#c8bc9f; --accent:#7b1e2c; --accent-ink:#fff7ea;
   --serif:"EB Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
