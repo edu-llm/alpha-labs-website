@@ -35,7 +35,7 @@
   });
   var rmSet = el("fieldset", {}, [row("checkbox", "dp-rm", "rm", "Simulate reduced motion", h.classList.contains("reduce-motion"), function (i) { h.classList.toggle("reduce-motion", i.checked); })]);
 
-  var body = el("div", { class: "dp-body", id: "dp-body", hidden: "" }, [themeSet, fxSet, rmSet, el("p", { class: "dp-note" }, [el("a", { href: "/styles/" }, ["Styles"]), " (design directions)"]), el("p", { class: "dp-note" }, ["Local only. Not deployed."])]);
+  var body = el("div", { class: "dp-body", id: "dp-body", hidden: "" }, [themeSet, fxSet, rmSet, el("p", { class: "dp-note" }, [el("a", { href: location.port === "8788" ? "/styles/" : "http://localhost:8788/styles/" }, ["Styles"]), " (design directions)"]), el("p", { class: "dp-note" }, ["Local only. Not deployed."])]);
   var toggle = el("button", { type: "button", class: "dp-toggle", "aria-expanded": "false", "aria-controls": "dp-body" }, ["Design"]);
   toggle.addEventListener("click", function () {
     var open = toggle.getAttribute("aria-expanded") !== "true";
