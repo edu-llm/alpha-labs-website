@@ -2,7 +2,13 @@
 
 ## To do / open decisions
 - [x] Built 4 themes + effects on `design-lab` with a local-only dev panel
-- [ ] Pick the final theme, then merge `design-lab` into `main` and deploy
+- [x] Final theme picked: Frontier + rotating globe, live on `main` (2026-12-22)
+- [ ] Globe upgrades (requested 2026-12-22; don't start until approved; est. ~2–3 h total incl. visual/accessibility checks):
+  - Country outlines instead of land dots (needs a public-domain outline dataset, e.g. Natural Earth 110m, ~50–100 KB; cite it in docs) — ~1 h
+  - Scroll changes the point of view: the globe tilts/turns as you scroll and a sun rises behind it — ~1 h. Must stay static under reduced motion and not hurt text contrast
+  - Blinking markers on Austin, Monterrey and Nairobi (like the Atlas map); could tie to the demo tabs — ~30 min
+- [ ] New browser-tab icon matching the Frontier logo
+- [ ] Copy check: "small open model" (Research) and "open small language models" (Home) vs. preferred "compact models"
 - [ ] Keep the Atlas map scrollytelling (dotted world map that zooms/pins Nairobi, Monterrey, Austin as you scroll) in whichever style is chosen, if it fits — user liked it (2026-12-18)
 - [ ] Later (after the boss reviews everything — don't cut text yet): the site is text-heavy. It should hook people, not explain everything. Keep the main points on the page; move explanations into images (once we have them) or expandable "read more" sections. Copy must stay human-sounding and credible.
 - [ ] Contact forms: choose review method (admin page + email vs Google Sheet), resume uploads or not
