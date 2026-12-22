@@ -3,8 +3,8 @@
 Static site (plain HTML/CSS/JS, no build step) served by Cloudflare Workers static assets.
 
 ```
-public/          site files (index, about, research, contact, accessibility, privacy, 404)
-public/dev/      local-only design panel
+public/          site files (index, about, research, contact, accessibility, privacy, 404),
+                 one styles.css, one main.js, self-hosted Geist fonts in fonts/
 docs/            progress log and research notes
 wrangler.jsonc   Cloudflare config
 ```
@@ -13,7 +13,7 @@ wrangler.jsonc   Cloudflare config
 
 ```
 npx wrangler dev             # live site as it will deploy: http://localhost:8787
-# style experiments live on the design-lab branch (scripts/dev-designs.sh there)
+# design: Frontier (dark, rotating globe). Style experiments live on the design-lab branch
 ```
 
 ## URLs (Cloudflare)
