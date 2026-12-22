@@ -17,3 +17,4 @@
 - **2026-12-18:** Reworked the cursor effect into a lagging "pinch" shading, then turned it off by default (may distract educators). Code kept; can be re-enabled from the dev panel.
 - **2026-12-18:** Published a preview of `design-lab` (not production) at https://designs-alphalabs-ai.alpha-labs-website.workers.dev/styles/ via `wrangler versions upload --preview-alias designs`. Re-run that command to refresh the preview after changes. Live site untouched.
 - **2026-12-18:** Moved design directions from public/styles to designs/ so the live site never includes them. The demo site is built from public/ + designs/ (served at /styles/) by scripts/build-designs.sh; publish with scripts/preview-designs.sh.
+- **2026-12-22:** Boss feedback: Frontier looks good; replace its hero arc with a slowly rotating 3D-style globe in the same palette; keep the scrolling languages (greetings marquee). Leaning Frontier + globe as the final direction.
